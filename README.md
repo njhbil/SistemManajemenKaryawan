@@ -1,253 +1,119 @@
 # 🏨 Hotel Employee Management System
 
-A comprehensive **Employee Management System** designed specifically for luxury hotels, built with Python and Tkinter. This system provides complete staff management functionality with a modern, elegant interface that reflects the luxury hospitality industry standards.
+A desktop **Employee Management System** for hotel staff, built with Python and Tkinter. It covers login by role, attendance, leave requests, work reports, staff data, and payroll, with all data stored in plain text files.
 
 ## ✨ Features
 
-### 🔐 **Authentication & Security**
-- Role-based access control (Manager, Admin, HR, etc.)
-- Secure login system with encrypted user data
-- Multi-level permission management
+### 🔐 Login and roles
+- Login with username, staff ID, and password, checked against `Staff.txt`
+- Six roles, each a subclass of the abstract `Staff` class
+- Role checks on the management and executive menus (see [User Roles](#-user-roles))
 
-### 👥 **Staff Management**
-- **Add New Staff**: Register new employees with complete information
-- **View Staff Directory**: Comprehensive staff listing with details
-- **Promotion System**: Update employee roles and salaries
-- **Role Management**: Support for 6 different staff roles
+### ⏰ Attendance
+- Check-in button that records a timestamp in `Attendance.txt`
+- Attendance report with a date filter (Manager, HR, Admin)
 
-### ⏰ **Attendance Tracking**
-- Real-time check-in/check-out system
-- Attendance history and reports
-- Date-filtered attendance summaries
-- Automatic timestamp recording
+### 🏖️ Leave management
+- Request leave: Annual, Sick, Emergency, or Personal leave, with dates and reason
+- Approve or reject pending requests (Manager, HR)
 
-### 🏖️ **Leave Management**
-- **Request Leave**: Submit leave applications with details
-- **Approve/Reject**: Manager approval workflow
-- **Leave Types**: Annual, Sick, Emergency, Personal leave
-- **Leave History**: Track all leave requests and status
+### 📋 Reports
+- Submit reports: Daily Report, Weekly Summary, Incident Report, Guest Feedback, Maintenance Report, Special Task Report
+- Review reports with a status filter, and mark them Approved, Rejected, or Needs Revision with a note (Manager)
 
-### 💰 **Payroll System**
-- **Salary Management**: Update and track employee salaries
-- **Bonus Calculation**: Role-based bonus system
-- **Payroll Reports**: Comprehensive salary breakdowns
-- **Salary History**: Track all salary changes with logging
+### 👥 Staff management (Manager, HR)
+- View the staff list
+- Add new staff
+- Change role or promote, with salary update, logged to `PromotionLog.txt`
 
-### 📋 **Report Management**
-- **Submit Reports**: Daily, weekly, and incident reports
-- **Report Review**: Manager review and approval system
-- **Report Types**: Multiple report categories
-- **Status Tracking**: Pending, Approved, Rejected status
+### 💰 Payroll (Manager, HR)
+- Payroll table with base salary, role-based bonus, and total
+- Bonus: 15% Manager, 12% Marketing, 10% Human Resource, 5% other roles
+- Update salary with a reason, logged to `SalaryLog.txt`
+- Every user can view their own salary from the main dashboard
 
-### 📊 **Dashboard & Analytics**
-- **Live Statistics**: Real-time system overview
-- **Staff Analytics**: Employee performance insights
-- **System Status**: Database health monitoring
-- **Live Clock**: Real-time date and time display
+### 📊 Login screen
+- Live clock
+- Summary stats: total staff, today's check-ins, pending reports, pending leave requests
+
+### Not implemented yet
+- **Analytics Dashboard** and **Send Notifications** buttons on the Executive tab only show a "Coming Soon" message.
 
 ## 🎯 User Roles
 
-| Role | Permissions |
-|------|-------------|
-| **Manager** | Full system access, approve leaves, review reports, manage payroll |
-| **Admin** | Staff management, system administration, attendance reports |
-| **Human Resource** | Employee data, leave management, payroll processing |
-| **Marketing** | Report submission, attendance tracking, enhanced commission |
-| **Cleaning Service** | Attendance, reports, room service management |
-| **Internship** | Basic access, learning reports, guest service |
+Every role sees the same three tabs (Essential Operations, Management, Executive). Access is checked when a menu is opened:
 
-## 🖥️ User Interface
+| Menu | Allowed roles |
+|------|---------------|
+| Check In/Out, View Salary, Request Leave, Submit Report | All roles |
+| Attendance Summary | Manager, Human Resource, Admin |
+| Manage Staff, Approve Leaves, Payroll Management | Manager, Human Resource |
+| Review Reports | Manager |
 
-### **Login Screen**
-- Elegant welcome panel with live system statistics
-- Secure authentication form
-- Real-time clock and system status
-- Luxury hotel-themed design
-
-### **Main Dashboard**
-- Tabbed interface for organized functionality
-- **Essential Operations**: Daily tasks and basic functions
-- **Management**: Administrative and supervisory tools
-- **Executive**: High-level management functions
-
-### **Dialog Windows**
-- Professional, responsive dialog boxes
-- Form validation and error handling
-- Consistent luxury theme throughout
-- User-friendly navigation
+Role names as stored in `Staff.txt`: `Manager`, `Admin`, `HumanResource`, `Marketing`, `CleaningService`, `Internship`.
 
 ## 🚀 Getting Started
 
-### **Prerequisites**
-- Python 3.7 or higher
-- Tkinter (usually included with Python)
-- Windows/Linux/MacOS
+### Prerequisites
+- Python 3
+- Tkinter (bundled with the Windows and macOS installers from python.org; on some Linux distributions install it separately, e.g. `sudo apt install python3-tk`)
 
-### **Installation**
+### Run
 
-1. **Clone the repository**
 ```bash
 git clone https://github.com/njhbil/SistemManajemenKaryawan.git
 cd SistemManajemenKaryawan
-```
-
-2. **Run the application**
-```bash
 python SistemManajemenKaryawan.py
 ```
 
-### **Default Login Credentials**
+Run the script from the project folder, because the data files are read and written with relative paths.
 
-| Role | Username | Staff ID | Password |
-|------|----------|----------|----------|
-| Manager | manager | 1001 | manager123 |
-| Admin | admin | 1002 | admin123 |
-| HR | hr | 1003 | hr123 |
-| Cleaning | cleaning | 1004 | clean123 |
-| Marketing | marketing | 1005 | market123 |
-| Intern | intern | 1006 | intern123 |
+### Default accounts
+
+If `Staff.txt` is missing or empty, the app creates six default accounts on startup (see `initialize_default_staff()` in `SistemManajemenKaryawan.py`):
+
+| Role | Username | Staff ID |
+|------|----------|----------|
+| Manager | manager | 1001 |
+| Admin | admin | 1002 |
+| Human Resource | hr | 1003 |
+| Cleaning Service | cleaning | 1004 |
+| Marketing | marketing | 1005 |
+| Internship | intern | 1006 |
+
+The passwords for these demo accounts are in `Staff.txt` (format `username:id:password:role:salary`). Change them before using the app with real data.
 
 ## 📁 File Structure
 
 ```
-Hotel-Employee-Management/
-├── SistemManajemenKaryawan.py    # Main application file
-├── Staff.txt                     # Employee database
-├── Attendance.txt                # Attendance records
-├── Leaves.txt                    # Leave requests
-├── Reports.txt                   # Work reports
-├── SalaryLog.txt                 # Salary change history
-├── PromotionLog.txt              # Promotion history
-└── README.md                     # This file
+SistemManajemenKaryawan/
+├── SistemManajemenKaryawan.py   # Main application (classes and Tkinter UI)
+├── Staff.txt                    # Staff accounts: username:id:password:role:salary
+├── Attendance.txt               # Check-in records: id:username:role:timestamp
+├── Leaves.txt                   # Leave requests and their status
+├── Reports.txt                  # Submitted reports and review status
+├── SalaryLog.txt                # Salary change log
+├── USER_GUIDE.md                # Older user guide
+└── README.md
 ```
+
+`PromotionLog.txt` is created automatically the first time a role change or promotion is saved.
 
 ## 🔧 Technical Details
 
-### **Architecture**
-- **Object-Oriented Design**: Clean class hierarchy with inheritance
-- **MVC Pattern**: Separation of data, logic, and presentation
-- **File-based Database**: Simple text file storage system
-- **Modular Components**: Reusable UI components and utilities
+### Key classes
+- `Staff` (abstract base class): shared data, check-in, and getters/setters
+- `Manager`, `Admin`, `HumanResource`, `CleaningService`, `Marketing`, `Internship`: role subclasses
+- `HotelTheme`: colors and fonts for the UI
+- `SistemManajemenKaryawan` (`tk.Tk`): main window that switches between pages
+- `LoginPage`, `MainMenuPage` (`tk.Frame`): login screen and dashboard
 
-### **Key Classes**
-- `Staff` (Abstract): Base class for all employee types
-- `Manager`, `Admin`, `HumanResource`: Specific role implementations
-- `HotelTheme`: Centralized UI theme management
-- `SistemManajemenKaryawan`: Main application controller
-- `LoginPage`, `MainMenuPage`: UI components
+### Data storage
+- Plain text files with colon-separated fields
+- Passwords are stored as plain text in `Staff.txt` (no hashing or encryption)
 
-### **Data Storage**
-- **Text Files**: Human-readable data storage
-- **Colon-separated Values**: Simple parsing format
-- **Automatic Backup**: Change logging for audit trails
-- **Data Validation**: Input sanitization and error handling
+## 🔄 Possible Improvements
 
-## 🎨 Design Features
-
-### **Color Scheme**
-- **Primary Blue**: `#2196F3` - Modern, cheerful branding
-- **Pure White**: `#FFFFFF` - Clean, professional background
-- **Material Green**: `#4CAF50` - Success indicators
-- **Material Red**: `#F44336` - Warning/error states
-
-### **Typography**
-- **Segoe UI**: Modern, readable font family
-- **Hierarchical Sizing**: Clear information hierarchy
-- **Consistent Styling**: Uniform appearance across components
-
-### **User Experience**
-- **Responsive Layout**: Adapts to different window sizes
-- **Hover Effects**: Interactive feedback
-- **Loading States**: Progress indicators
-- **Error Handling**: User-friendly error messages
-
-## 📈 System Statistics
-
-The welcome screen displays real-time statistics:
-- 👥 **Total Staff Count**
-- ✅ **Today's Check-ins**
-- 📋 **Pending Reports**
-- 🏖️ **Pending Leave Requests**
-- 🔧 **System Status**
-
-## 🛡️ Security Features
-
-- **Password Protection**: Secure login authentication
-- **Role-based Access**: Permission-based feature access
-- **Audit Logging**: Track all system changes
-- **Data Validation**: Prevent invalid data entry
-- **Session Management**: Secure user sessions
-
-## 🔄 Future Enhancements
-
-- 📱 **Mobile Application**: Cross-platform mobile app
-- 🌐 **Web Interface**: Browser-based access
-- 🗄️ **Database Integration**: MySQL/PostgreSQL support
-- 📧 **Email Notifications**: Automated email alerts
-- 📊 **Advanced Analytics**: Detailed reporting dashboard
-- 🔔 **Push Notifications**: Real-time system alerts
-
-## 🤝 Contributing
-
-We welcome contributions! Please feel free to submit issues, feature requests, or pull requests.
-
-### **Development Setup**
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## ✅ TESTING COMPLETE - ALL FEATURES VERIFIED
-
-### 🎯 Testing Results Summary:
-- **Application Launch**: ✅ SUCCESSFUL - Starts without errors
-- **UI Loading**: ✅ SUCCESSFUL - All beautification elements load properly
-- **Missing Methods**: ✅ FIXED - All previously missing methods now implemented
-- **Button Functionality**: ✅ WORKING - All dashboard buttons are functional
-- **Authentication**: ✅ WORKING - Login system validates properly
-- **Data Persistence**: ✅ WORKING - All data files integrate correctly
-
-### 🔧 Issues Fixed During Testing:
-1. **Missing `do_login` Method** - ✅ RESOLVED
-   - Added complete authentication system
-   - Validates credentials against Staff.txt
-   - Creates appropriate user objects based on role
-   - Handles login errors gracefully
-
-2. **Missing `_create_luxury_card` Method** - ✅ RESOLVED
-   - Added luxury-themed card creation system
-   - Implements hover effects and visual feedback
-   - Supports grid layout for dashboard organization
-   - Integrates with existing theme system
-
-3. **Missing `menu_laporan` Method** - ✅ RESOLVED
-   - Added comprehensive report submission functionality
-   - Role-based report templates and options
-   - Auto-generated report templates based on user role
-   - Proper integration with existing report system
-
-### 🏨 Application Features Confirmed Working:
-1. **Essential Operations Tab**:
-   - ✅ Check In/Out functionality
-   - ✅ Request Leave system
-   - ✅ Submit Report with role-based templates
-
-2. **Management Operations Tab** (Admin/HR/Manager):
-   - ✅ Attendance Summary reports
-   - ✅ Staff Management system
-   - ✅ Leave Management approval system
-   - ✅ Salary Management functionality
-
-3. **Executive Operations Tab** (Manager only):
-   - ✅ Report Review system
-   - ✅ Team Analytics dashboard
-   - ✅ Notification system
-
-### 👥 Role-Based Access Control Verified:
-- **Manager**: Full access to all management and executive features
-- **Admin**: System administration and staff management features
-- **HumanResource**: HR-specific features including leave and payroll management
-- **Marketing**: Marketing-focused reporting and analytics
-- **CleaningService**: Service-specific reporting and task management
-- **Internship**: Learning-focused reporting and guest service features
+- Hash stored passwords
+- Move data from text files to a database such as SQLite
+- Finish the Analytics Dashboard and Notifications features
